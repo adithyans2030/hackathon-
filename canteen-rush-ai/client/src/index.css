@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* stylelint-disable at-rule-no-unknown */
+
+@theme {
+  --color-primary: #f97316;
+  --color-secondary: #f59e0b;
+  --color-accent: #ef4444;
+  --color-success: #84cc16;
+  --color-warning: #f59e0b;
+  --color-bg-dark: #0c0605;
+
+  --color-bg-glass: rgba(22, 11, 8, 0.72);
+  --color-border-glass: rgba(255, 255, 255, 0.08);
+
+  --background-image-food-bg: linear-gradient(rgba(12, 6, 5, 0.88), rgba(12, 6, 5, 0.92)), url('https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&q=80&w=1920');
+
+  --animate-spin-slow: spin 3s linear infinite;
+  --animate-gradient-slow: gradient-shift 8s ease infinite;
+  --animate-shimmer: shimmer 2s infinite;
+
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --text-muted: rgba(255, 255, 255, 0.6);
+  }
+
+  body {
+    @apply bg-food-bg bg-cover bg-center bg-fixed min-h-screen text-white font-sans overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-bg-glass backdrop-blur-xl border border-border-glass rounded-2xl shadow-xl shadow-black/5;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-br from-primary to-secondary text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all duration-300;
+  }
+
+  .btn-outline {
+    @apply border border-border-glass bg-white/5 hover:bg-white/10 text-white font-semibold py-2 px-4 rounded-lg transition-all;
+  }
+
+  .input-field {
+    @apply w-full p-4 bg-white/50 border border-border-glass rounded-xl text-gray-900 outline-none focus:border-primary transition-all duration-300;
+  }
+
+  .container-pad {
+    @apply px-4 sm:px-6 md:px-8 py-6 w-full max-w-7xl mx-auto;
+  }
+}
